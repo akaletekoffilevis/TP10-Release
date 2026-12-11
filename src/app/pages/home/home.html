@@ -44,9 +44,12 @@
       <h3>Projets mis en avant</h3>
       <div class="project-list">
         @for (p of projects(); track p.name) {
-          <a [href]="p.url" target="_blank" class="project-card">
+          <a [href]="p.liveUrl ?? p.url" target="_blank" class="project-card">
             <strong>{{ p.name }}</strong>
             <span>{{ p.desc }}</span>
+            @if (p.tech) {
+              <span class="project-tech">{{ p.tech.join(' · ') }}</span>
+            }
           </a>
         }
       </div>

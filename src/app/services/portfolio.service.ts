@@ -1,5 +1,14 @@
 import { Injectable, signal } from '@angular/core';
 
+// Modèle d'un projet mis en avant
+export interface PortfolioProject {
+  name: string;
+  desc: string;
+  url: string;
+  liveUrl?: string;
+  tech?: string[];
+}
+
 // Service injectable : code partagé entre plusieurs composants
 // Concept : DEPENDENCY INJECTION (injecter du code dans un composant)
 @Injectable({ providedIn: 'root' })
@@ -59,7 +68,14 @@ export class PortfolioService {
   });
 
   // Projets mis en avant
-  private readonly projects = signal([
+  private readonly projects = signal<PortfolioProject[]>([
+    {
+      name: 'Le Baobab Gabonais',
+      desc: "Site vitrine d'un restaurant de cuisine gabonnaise à Niamey : menu, histoire, galerie, réservation. Design éditorial chaleureux, responsive et accessible.",
+      url: 'https://github.com/akaletekoffilevis/baobab-gabonais',
+      liveUrl: 'https://baobab-gabonais.vercel.app',
+      tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS v4', 'Vercel']
+    },
     { name: 'Scaffolder-CLI', desc: 'CLI universel de génération de projets (.NET 10, AOT)', url: 'https://github.com/akaletekoffilevis/Scaffolder-CLI' },
     { name: 'youtube-downloader', desc: 'Téléchargeur YouTube', url: 'https://github.com/akaletekoffilevis/youtube-downloader' },
     { name: 'Bible', desc: 'Application Bible', url: 'https://github.com/akaletekoffilevis/Bible' },
