@@ -71,7 +71,7 @@ export class PortfolioService {
   private readonly projects = signal<PortfolioProject[]>([
     {
       name: 'Le Baobab Gabonais',
-      desc: "Site vitrine d'un restaurant de cuisine gabonnaise à Niamey : menu, histoire, galerie, réservation. Design éditorial chaleureux, responsive et accessible.",
+      desc: "Site vitrine d’un restaurant de cuisine gabonnaise à Niamey : menu, histoire, galerie, réservation. Design éditorial chaleureux, responsive et accessible.",
       url: 'https://github.com/akaletekoffilevis/baobab-gabonais',
       liveUrl: 'https://baobab-gabonais.vercel.app',
       tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS v4', 'Vercel']
